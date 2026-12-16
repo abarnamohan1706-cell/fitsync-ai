@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitSync AI — Sign In</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <!-- Left Branding & Overview -->
+        <section class="auth-hero">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div class="brand-lockup">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6.5 6.5h11M6.5 17.5h11M4 9.5v5M20 9.5v5M9 6.5v11M15 6.5v11"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-name">FitSync <span>AI</span></div>
+                        <div class="brand-sub">Fitness Center Management</div>
+                    </div>
+                </div>
+
+                <div class="status-pill" id="backend-status-pill" title="Live check against GET /api/health">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Checking API...</span>
+                </div>
+            </div>
+
+            <div class="auth-hero-copy">
+                <h1>Run your gym smarter with AI-ready operations.</h1>
+                <p>
+                    Manage memberships, trainer rosters, daily check-ins, workout programming, and personalized member progress from one unified workspace.
+                </p>
+
+                <div class="hero-highlights">
+                    <div class="hero-highlight">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        <span><strong>Real-time Ops:</strong> Attendance, renewals & revenue KPIs</span>
+                    </div>
+                    <div class="hero-highlight">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v3a7 7 0 0 1-14 0v-3a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/></svg>
+                        <span><strong>AI Fitness Coach:</strong> Smart workout & retention assistant</span>
+                    </div>
+                    <div class="hero-highlight">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span><strong>Dual Portals:</strong> Dedicated Admin & Member dashboards</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="font-size:0.78rem;color:var(--text-muted);">
+                FitSync AI SaaS Frontend Preview • Pure HTML, CSS &amp; Vanilla JS
+            </div>
+        </section>
+
+        <!-- Right Login & Role Selection -->
+        <section class="auth-panel">
+            <h2>Welcome back</h2>
+            <p class="auth-subtitle">Choose a portal role to launch the FitSync AI workspace.</p>
+
+            <div class="role-selector" role="radiogroup" aria-label="Select Role">
+                <button type="button" class="role-card active" data-role="admin" id="role-admin-btn">
+                    <div class="role-card-head">
+                        <span>Admin</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <p>Full gym analytics, members, trainers &amp; billing</p>
+                </button>
+
+                <button type="button" class="role-card" data-role="member" id="role-member-btn">
+                    <div class="role-card-head">
+                        <span>Member</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <p>Workouts, progress chart, attendance &amp; AI coach</p>
+                </button>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group" id="member-select-group" style="display:none;">
+                    <label class="form-label" for="demo-member-select">Preview Member Profile</label>
+                    <select class="form-control" id="demo-member-select"></select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email Address</label>
+                    <input class="form-control" type="email" id="login-email" value="admin@fitsync.ai" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <input class="form-control" type="password" id="login-password" value="fitsync123" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">
+                    Continue as Admin
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </form>
+
+            <div class="demo-note">
+                <strong>Demo Preview Mode:</strong> Authentication and dashboard data are stored locally in JavaScript for UI preview. Backend database integration will be added in the next stage.
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        (function () {
+            let selectedRole = "admin";
+            const state = FitSyncStore.getState();
+
+            const adminBtn = document.getElementById("role-admin-btn");
+            const memberBtn = document.getElementById("role-member-btn");
+            const memberGroup = document.getElementById("member-select-group");
+            const memberSelect = document.getElementById("demo-member-select");
+            const emailInput = document.getElementById("login-email");
+            const submitBtn = document.getElementById("login-submit-btn");
+
+            memberSelect.innerHTML = state.members
+                .map((m) => `<option value="${FitSyncUI.escapeHtml(m.id)}">${FitSyncUI.escapeHtml(m.name)} (${FitSyncUI.escapeHtml(m.plan)})</option>`)
+                .join("");
+
+            function updateRoleUI(role) {
+                selectedRole = role;
+                adminBtn.classList.toggle("active", role === "admin");
+                memberBtn.classList.toggle("active", role === "member");
+                memberGroup.style.display = role === "member" ? "flex" : "none";
+
+                if (role === "admin") {
+                    emailInput.value = "admin@fitsync.ai";
+                    submitBtn.firstChild.textContent = "Continue as Admin ";
+                } else {
+                    const selected = state.members.find((m) => m.id === memberSelect.value) || state.members[0];
+                    emailInput.value = selected ? selected.email : "member@fitsync.ai";
+                    submitBtn.firstChild.textContent = "Continue as Member ";
+                }
+            }
+
+            adminBtn.addEventListener("click", () => updateRoleUI("admin"));
+            memberBtn.addEventListener("click", () => updateRoleUI("member"));
+            memberSelect.addEventListener("change", () => {
+                if (selectedRole === "member") {
+                    const selected = state.members.find((m) => m.id === memberSelect.value);
+                    if (selected) emailInput.value = selected.email;
+                }
+            });
+
+            document.getElementById("login-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                if (selectedRole === "admin") {
+                    FitSyncStore.setSession({
+                        role: "admin",
+                        name: "Admin Manager",
+                        email: emailInput.value.trim()
+                    });
+                    window.location.href = "admin.html";
+                } else {
+                    const memberId = memberSelect.value || state.members[0].id;
+                    const member = state.members.find((m) => m.id === memberId) || state.members[0];
+                    FitSyncStore.setSession({
+                        role: "member",
+                        memberId: member.id,
+                        name: member.name,
+                        email: emailInput.value.trim()
+                    });
+                    window.location.href = "member.html";
+                }
+            });
+
+            FitSyncAPI.checkHealth();
+        })();
+    </script>
+</body>
+</html>

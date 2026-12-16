@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitSync AI — Member Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Member Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="brand-lockup">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6.5 6.5h11M6.5 17.5h11M4 9.5v5M20 9.5v5M9 6.5v11M15 6.5v11"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-name">FitSync <span>AI</span></div>
+                        <div class="brand-sub">Member Portal</div>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Member sections">
+                <div class="nav-section-label">My Fitness</div>
+                <button class="nav-item active" data-section="overview">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    Dashboard
+                </button>
+                <button class="nav-item" data-section="workout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11M6.5 17.5h11M4 9.5v5M20 9.5v5M9 6.5v11M15 6.5v11"/></svg>
+                    Personal Workout Plan
+                </button>
+                <button class="nav-item" data-section="attendance">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
+                    Attendance History
+                </button>
+                <button class="nav-item" data-section="ai-coach">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v3a7 7 0 0 1-14 0v-3a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/></svg>
+                    AI Workout Coach
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="admin.html" class="btn btn-secondary btn-sm btn-full">Switch to Admin View</a>
+                <a href="index.html" class="btn btn-danger btn-sm btn-full">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div>
+                        <div class="page-title" id="member-topbar-title">Member Dashboard</div>
+                        <div class="page-subtitle" id="member-topbar-subtitle">Membership, workouts, attendance &amp; AI recommendations</div>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="demo-pill">Demo Data (JS)</span>
+                    <div class="status-pill" id="backend-status-pill" title="Live GET /api/health status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Checking API...</span>
+                    </div>
+                    <div class="user-chip">
+                        <div class="avatar" id="member-avatar">AS</div>
+                        <span id="member-chip-name" style="font-size:0.84rem;font-weight:600;">Member</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-container">
+                <!-- OVERVIEW SECTION -->
+                <section class="view-section active" id="member-section-overview">
+                    <!-- Welcome Banner -->
+                    <div class="welcome-banner" id="member-welcome-banner"></div>
+
+                    <!-- Membership Details, Expiry & Assigned Trainer -->
+                    <div class="grid-equal-2">
+                        <div class="card" id="membership-details-card"></div>
+                        <div class="card" id="assigned-trainer-card"></div>
+                    </div>
+
+                    <!-- Fitness Progress Chart & AI Workout Recommendation -->
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-title">Fitness Progress Chart</div>
+                                    <div class="card-subtitle">6-week demo trend</div>
+                                </div>
+                                <div class="pill-tabs" id="progress-metric-tabs">
+                                    <button type="button" class="pill-tab active" data-metric="weight">Body Weight (kg)</button>
+                                    <button type="button" class="pill-tab" data-metric="workouts">Weekly Sessions</button>
+                                </div>
+                            </div>
+                            <div class="chart-box" id="member-progress-chart"></div>
+                        </div>
+
+                        <div class="card" id="ai-recommendation-card"></div>
+                    </div>
+
+                    <!-- Quick Preview of Personal Workout & Recent Attendance -->
+                    <div class="grid-equal-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-title">Today's Workout Plan</div>
+                                    <div class="card-subtitle">Check off completed exercises (demo session)</div>
+                                </div>
+                                <button class="btn btn-secondary btn-sm" id="view-full-workout-btn">Full Plan</button>
+                            </div>
+                            <div id="overview-workout-list" style="display:grid;gap:10px;"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-title">Recent Attendance History</div>
+                                    <div class="card-subtitle">Your latest gym check-ins</div>
+                                </div>
+                                <button class="btn btn-secondary btn-sm" id="view-full-attendance-btn">View All</button>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Time</th>
+                                            <th>Session</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="overview-attendance-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FULL WORKOUT PLAN SECTION -->
+                <section class="view-section" id="member-section-workout">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Personal Workout Plan</div>
+                                <div class="card-subtitle" id="workout-goal-subtitle">Tailored weekly training split (demo)</div>
+                            </div>
+                            <span class="badge badge-purple" id="workout-completion-badge">0 / 0 Completed</span>
+                        </div>
+                        <div id="full-workout-list" style="display:grid;gap:12px;"></div>
+                    </div>
+                </section>
+
+                <!-- FULL ATTENDANCE HISTORY SECTION -->
+                <section class="view-section" id="member-section-attendance">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">My Attendance History</div>
+                                <div class="card-subtitle">Complete check-in log for your profile</div>
+                            </div>
+                            <button class="btn btn-primary btn-sm" id="member-self-checkin-btn">+ Log Demo Check-In</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Record ID</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Session</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="full-attendance-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI WORKOUT COACH SECTION -->
+                <section class="view-section" id="member-section-ai-coach">
+                    <div class="card ai-chat-card">
+                        <div class="ai-chat-header">
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <div class="avatar">AI</div>
+                                <div>
+                                    <div class="card-title">AI Workout Recommendation Coach</div>
+                                    <div class="card-subtitle">Ask for exercise swaps, recovery advice, or protein targets (Demo Mode)</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-purple">Demo Responses</span>
+                        </div>
+
+                        <div class="ai-prompts" id="member-ai-prompts">
+                            <button type="button" class="prompt-chip" data-prompt="Adjust my workout split for fat loss">Fat loss split</button>
+                            <button type="button" class="prompt-chip" data-prompt="How should I hit my daily protein goal?">Protein meal ideas</button>
+                            <button type="button" class="prompt-chip" data-prompt="How do I progressively overload strength lifts?">Strength progression</button>
+                        </div>
+
+                        <div class="chat-messages" id="member-chat-messages">
+                            <div class="chat-msg assistant">Hi! I'm your FitSync AI Workout Coach (Demo Mode). Ask me for workout recommendations, recovery tips, or nutrition ideas tailored to your fitness goals.</div>
+                        </div>
+
+                        <form class="chat-input-bar" id="member-chat-form">
+                            <input type="text" class="form-control" id="member-chat-input" placeholder="Ask your AI workout coach..." required>
+                            <button type="submit" class="btn btn-primary">Ask AI</button>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/member.js"></script>
+</body>
+</html>
